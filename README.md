@@ -83,3 +83,26 @@ puts page.total_items
 page.items.each { |order| puts order.reference }
 ```
 
+## Webhooks
+
+Add an address under **Webhooks** in Shiplico, or with the API. The secret is given only once:
+
+```ruby
+endpoint = shiplico.webhook_endpoints.create(url: "https://www.my-shop.com/shiplico", events: ["label.created"])
+save(endpoint.secret)
+```
+
+On the page that receives the messages, check the signature before you trust the content. With Sinatra:
+
+```ruby
+post "/shiplico" do
+  event = Shiplico::Webhook.construct_event(request.body.read, request.env, ENV["SHIPLICO_WEBHOOK_SECRET"])
+  puts event.data["trackingNumber"] if event.type == "label.created"
+  status 204
+rescue Shiplico::SignatureVerificationError
+  halt 401
+end
+```
+
+The same message can arrive twice. Its `event.id` stays the same, so save it and ignore the second one.
+
