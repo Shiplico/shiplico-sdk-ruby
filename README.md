@@ -122,3 +122,13 @@ Every error inherits from `Shiplico::Error`.
 | `APIConnectionError` | The API did not answer |
 | `SignatureVerificationError` | A webhook does not come from Shiplico, or it is too old |
 
+## Configuration
+
+```ruby
+Shiplico::Client.new(key, locale: "fr", max_retries: 3, timeout: 10)
+```
+
+- `locale` is the language of the problems: `en` or `fr`.
+- `max_retries` is the number of new attempts after a network failure, an error of the server or a 429 answer that asks for 10 seconds at most. The default is 2. The creation of a webhook address is not sent again after a failure, because it could make a duplicate.
+- `timeout` is the time to wait for an answer, in seconds. The default is 30.
+
