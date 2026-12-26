@@ -4,7 +4,7 @@ Gem::Specification.new do |spec|
   spec.name = "shiplico"
   spec.version = Shiplico::VERSION
   spec.summary = "Ruby library for the Shiplico API"
-  spec.description = "Sends the orders of a shop to Shiplico, reads their parcels and tracking numbers, and checks the webhooks."
+  spec.description = "Lists the carriers and the prices of a shop for its checkout, sends its orders to Shiplico, reads their parcels and tracking numbers, and checks the webhooks."
   spec.authors = [ "Shiplico" ]
   spec.homepage = "https://github.com/Shiplico/shiplico-sdk-ruby"
   spec.license = "MIT"
