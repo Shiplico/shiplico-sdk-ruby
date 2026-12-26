@@ -62,6 +62,50 @@ shiplico.orders.list(status: "blocked").each { |order| puts order.reference }
 
 An order that is in a batch, has a label or is excluded cannot change: `upsert` raises a `ConflictError`.
 
+### Pickup points
+
+When the buyer chose a service with a pickup point, find the points near their address. The weight is in grams.
+
+```ruby
+points = shiplico.pickup_points.list(
+  delivery_mode: "Pickup point",
+  country: "FR",
+  postal_code: "76600",
+  weight: 1600
+)
+
+shiplico.orders.upsert("1001", **order, pickup_point: points.first.id, pickup_network: points.first.network)
+```
+
+The delivery mode is the one of your shop. A delivery rule in Shiplico must link it to a service with a pickup point. Some carriers do not give the position of the points.
+
+### Customs
+
+A parcel that leaves the European Union needs a customs declaration. Send the articles of the order, and Shiplico makes the declaration. The prices are in cents, without the taxes. The weight is the one of one unit, in grams.
+
+```ruby
+shiplico.orders.upsert(
+  "1002",
+  reference: "CMD-1002",
+  recipient: { country: "CH" }, # and the rest of the address
+  currency: "EUR",
+  shipping_price: 1290,
+  articles: [
+    {
+      name: "Soap",
+      quantity: 2,
+      unit_price: 650,
+      reference: "SOAP",
+      weight: 100,
+      hs_code: "340111",
+      origin: "FR"
+    }
+  ]
+)
+```
+
+`hs_code` and `origin` are optional. When they are missing, the merchant fills them in once for each `reference`. Shiplico does not keep the articles of the other orders.
+
 ## Parcels
 
 ```ruby
