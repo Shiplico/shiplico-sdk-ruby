@@ -20,3 +20,33 @@ With Ruby on Rails, use [shiplico-rails](https://github.com/Shiplico/shiplico-ra
 bundle add shiplico
 ```
 
+## Getting started
+
+Create a key under **API keys** in Shiplico.
+
+```ruby
+require "shiplico"
+
+shiplico = Shiplico::Client.new(ENV["SHIPLICO_KEY"])
+
+order = shiplico.orders.upsert(
+  "1001",
+  reference: "CMD-1001",
+  delivery_mode: "Express",
+  weight: "1.6",
+  weight_unit: "kg",
+  recipient: {
+    name: "Alix Exemple",
+    line1: "1 rue des Essais",
+    postal_code: "76600",
+    city: "Le Havre",
+    country: "FR",
+    email: "client@example.com"
+  }
+)
+
+order.problems.each { |problem| puts "#{problem.field}: #{problem.action}" }
+```
+
+Keep the key on your server. It opens the whole shop, so it must never be in a web page or in a mobile application.
+
