@@ -50,3 +50,15 @@ order.problems.each { |problem| puts "#{problem.field}: #{problem.action}" }
 
 Keep the key on your server. It opens the whole shop, so it must never be in a web page or in a mobile application.
 
+## Orders
+
+`upsert` creates the order, or updates it if it exists. The first argument is the identifier of the order in your shop, without a slash. You can send the same order twice: the second call changes nothing.
+
+```ruby
+order = shiplico.orders.retrieve("1001")
+
+shiplico.orders.list(status: "blocked").each { |order| puts order.reference }
+```
+
+An order that is in a batch, has a label or is excluded cannot change: `upsert` raises a `ConflictError`.
+
