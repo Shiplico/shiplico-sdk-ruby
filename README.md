@@ -132,3 +132,23 @@ Shiplico::Client.new(key, locale: "fr", max_retries: 3, timeout: 10)
 - `max_retries` is the number of new attempts after a network failure, an error of the server or a 429 answer that asks for 10 seconds at most. The default is 2. The creation of a webhook address is not sent again after a failure, because it could make a duplicate.
 - `timeout` is the time to wait for an answer, in seconds. The default is 30.
 
+## Development
+
+```bash
+bundle install
+bundle exec rake test
+bundle exec rubocop
+```
+
+### Release
+
+The commits follow [Conventional Commits](https://www.conventionalcommits.org/). To publish a version, merge `main` into `stable`:
+
+```bash
+git switch stable
+git merge main
+git push
+```
+
+GitHub runs the tests, chooses the number from the commits, writes the changelog and creates the release. It also publishes the gem on RubyGems.
+
