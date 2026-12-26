@@ -4,7 +4,7 @@ require "webmock/minitest"
 require "shiplico"
 
 class ShiplicoTest < Minitest::Test
-  API = "https://api.shiplico.com"
+  API = Shiplico::Client::API_URL
   ORDER = {
     "@id" => "/orders/1001",
     "id" => "1001",
