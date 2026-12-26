@@ -52,5 +52,7 @@ jobs:
         with:
           ruby-version: '3.4'
       - uses: rubygems/configure-rubygems-credentials@v2.2.0
+        with:
+          owner: '155041'
       - run: gem build --output package.gem
       - run: gem push package.gem
