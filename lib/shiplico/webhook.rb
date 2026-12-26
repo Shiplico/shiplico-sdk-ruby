@@ -6,7 +6,8 @@ module Shiplico
   # A message that Shiplico sent to your server.
   #
   # +id+ stays the same when Shiplico sends the message again. +type+ is label.created, label.refused,
-  # label.cancelled, return.created, batch.completed or ping. +data+ is a Hash with the names of the API.
+  # label.cancelled, return.created, batch.completed, delivery_modes.updated or ping. +data+ is a Hash with the
+  # names of the API.
   WebhookEvent = Data.define(:id, :type, :timestamp, :data)
 
   # Checks and reads the messages of Shiplico.
