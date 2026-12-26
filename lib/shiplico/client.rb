@@ -3,7 +3,7 @@ module Shiplico
   class Client
     API_URL = "https://api.shiplico.example"
 
-    attr_reader :orders, :parcels, :pickup_points, :webhook_endpoints
+    attr_reader :delivery_modes, :orders, :parcels, :pickup_points, :webhook_endpoints
 
     # @param api_key [String] the key of the shop. The default is the environment variable SHIPLICO_KEY
     # @param locale [String, nil] the language of the problems: "en" or "fr"
@@ -14,6 +14,7 @@ module Shiplico
       raise Error, "Give an API key, or set SHIPLICO_KEY." if api_key.to_s.empty?
 
       api = APIClient.new(api_key:, base_url:, locale:, max_retries:, timeout:)
+      @delivery_modes = DeliveryModes.new(api)
       @orders = Orders.new(api)
       @parcels = Parcels.new(api)
       @pickup_points = PickupPoints.new(api)
