@@ -14,3 +14,9 @@ The API cannot create a label: a person confirms each batch in Shiplico.
 
 With Ruby on Rails, use [shiplico-rails](https://github.com/Shiplico/shiplico-rails), which also receives the webhooks.
 
+## Installation
+
+```bash
+bundle add shiplico
+```
+
