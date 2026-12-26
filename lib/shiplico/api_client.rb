@@ -61,6 +61,7 @@ module Shiplico
 
     # Writes the names like the API: +delivery_mode+ becomes +deliveryMode+.
     def self.camelize(value)
+      return value.map { camelize(_1) } if value.is_a?(Array)
       return value unless value.is_a?(Hash)
 
       value.to_h { |name, item| [ name.to_s.gsub(/_([a-z0-9])/) { $1.upcase }, camelize(item) ] }

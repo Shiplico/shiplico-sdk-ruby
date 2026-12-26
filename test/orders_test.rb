@@ -19,6 +19,14 @@ class OrdersTest < ShiplicoTest
     assert_predicate order.problems.first, :blocking?
   end
 
+  def test_it_writes_the_names_inside_a_list
+    stub_request(:put, "#{API}/orders/1").to_return(json(ORDER))
+
+    client.orders.upsert("1", reference: "CMD-1", items: [ { origin_country: "FR" } ])
+
+    assert_requested(:put, "#{API}/orders/1", body: { reference: "CMD-1", items: [ { originCountry: "FR" } ] })
+  end
+
   def test_a_list_goes_through_all_the_pages
     stub_request(:get, "#{API}/orders?status=blocked")
       .to_return(json({ member: [ ORDER ], totalItems: 2, view: { next: "/orders?status=blocked&page=2" } }))
