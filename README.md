@@ -72,3 +72,14 @@ end
 
 When `parcel.simulated?` is `true`, the label is a specimen: do not send its number to the buyer.
 
+## Lists
+
+`each` goes through all the pages and asks for them one by one. A page is `Enumerable`, so `map` and `first` also work. To read one page only, use its items:
+
+```ruby
+page = shiplico.orders.list(page: 2, items_per_page: 100)
+
+puts page.total_items
+page.items.each { |order| puts order.reference }
+```
+
