@@ -62,3 +62,13 @@ shiplico.orders.list(status: "blocked").each { |order| puts order.reference }
 
 An order that is in a batch, has a label or is excluded cannot change: `upsert` raises a `ConflictError`.
 
+## Parcels
+
+```ruby
+shiplico.parcels.list(status: "labelled", labelled_after: "2027-01-01").each do |parcel|
+  puts "#{parcel.order} #{parcel.tracking_number}"
+end
+```
+
+When `parcel.simulated?` is `true`, the label is a specimen: do not send its number to the buyer.
+
