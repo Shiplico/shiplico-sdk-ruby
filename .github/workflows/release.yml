@@ -1,0 +1,56 @@
+name: Release
+
+on:
+  push:
+    branches: [stable]
+
+permissions:
+  contents: write
+
+concurrency: release
+
+jobs:
+  tests:
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    needs: tests
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.release.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - id: release
+        run: >
+          npx --yes
+          --package semantic-release@26
+          --package @semantic-release/changelog@8
+          --package @semantic-release/exec@8
+          --package @semantic-release/git@12
+          --package conventional-changelog-conventionalcommits@10
+          semantic-release
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+  publish:
+    needs: release
+    if: needs.release.outputs.version
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: v${{ needs.release.outputs.version }}
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4'
+      - uses: rubygems/configure-rubygems-credentials@v2.2.0
+      - run: gem build --output package.gem
+      - run: gem push package.gem
