@@ -106,3 +106,19 @@ end
 
 The same message can arrive twice. Its `event.id` stays the same, so save it and ignore the second one.
 
+## Errors
+
+Every error inherits from `Shiplico::Error`.
+
+| Error | Cause |
+| --- | --- |
+| `InvalidRequestError` | A field is unknown, too long or badly written. `violations` names the fields |
+| `AuthenticationError` | The key is missing, unknown or revoked |
+| `PermissionDeniedError` | The plan of the shop does not include the API |
+| `NotFoundError` | The shop has no such order, parcel or address |
+| `ConflictError` | The order cannot change any more, or the shop has too many webhook addresses |
+| `RateLimitError` | The shop made more than 600 calls in one minute. `retry_after` gives the seconds to wait |
+| `APIError` | Another error of the API. It is also the parent of the errors above |
+| `APIConnectionError` | The API did not answer |
+| `SignatureVerificationError` | A webhook does not come from Shiplico, or it is too old |
+
