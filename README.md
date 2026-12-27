@@ -139,8 +139,6 @@ shiplico.parcels.list(status: "labelled", labelled_after: "2027-01-01").each do 
 end
 ```
 
-When `parcel.simulated?` is `true`, the label is a specimen: do not send its number to the buyer.
-
 ## Lists
 
 `each` goes through all the pages and asks for them one by one. A page is `Enumerable`, so `map` and `first` also work. To read one page only, use its items:

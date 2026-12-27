@@ -5,11 +5,9 @@ module Shiplico
   # uncertain or cancelled. +carrier_name+ is the name to show to the buyer. +weight+ is in grams.
   # +tracking_url+ is the page of the carrier, and +tracking_page+ is the page of the shop, when it has one.
   Parcel = Data.define(:reference, :order, :status, :carrier, :carrier_name, :service, :weight, :tracking_number,
-                       :tracking_url, :tracking_page, :is_return, :simulated, :labelled_at) do
+                       :tracking_url, :tracking_page, :is_return, :labelled_at) do
     # The buyer sends this parcel back to the shop.
     alias_method :return?, :is_return
-    # The label is a specimen: do not send its number to the buyer.
-    alias_method :simulated?, :simulated
   end
 
   class Parcels
@@ -54,7 +52,6 @@ module Shiplico
         tracking_url: data["trackingUrl"],
         tracking_page: data["trackingPage"],
         is_return: data["isReturn"],
-        simulated: data["simulated"],
         labelled_at: APIClient.time(data["labelledAt"])
       )
     end
