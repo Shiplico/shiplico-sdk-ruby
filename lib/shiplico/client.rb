@@ -1,7 +1,7 @@
 module Shiplico
   # Calls the API of Shiplico for one shop. Several threads can share one client.
   class Client
-    API_URL = "https://api.shiplico.example"
+    API_URL = "https://api.shiplico.com"
 
     attr_reader :delivery_modes, :orders, :parcels, :pickup_points, :webhook_endpoints
 
