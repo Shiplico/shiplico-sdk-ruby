@@ -53,7 +53,7 @@ module Shiplico
   # The key is missing, unknown or revoked.
   class AuthenticationError < APIError; end
 
-  # The plan of the shop does not include the API.
+  # The API refuses the access.
   class PermissionDeniedError < APIError; end
 
   # The shop has no such order, parcel or address.

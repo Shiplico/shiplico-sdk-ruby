@@ -181,7 +181,7 @@ Every error inherits from `Shiplico::Error`.
 | --- | --- |
 | `InvalidRequestError` | A field is unknown, too long or badly written. `violations` names the fields |
 | `AuthenticationError` | The key is missing, unknown or revoked |
-| `PermissionDeniedError` | The plan of the shop does not include the API |
+| `PermissionDeniedError` | The API refuses the access, with the status 403 |
 | `NotFoundError` | The shop has no such order, parcel or address |
 | `ConflictError` | The order cannot change any more, or the shop has too many webhook addresses |
 | `RateLimitError` | The shop made more than 600 calls in one minute. `retry_after` gives the seconds to wait |
