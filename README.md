@@ -15,7 +15,7 @@ The API cannot create a label: a person confirms each batch in Shiplico.
 ## Requirements
 
 - Ruby 3.2 or later. The library has no dependency
-- A Shiplico plan that includes the API: Pro, Business or Scale
+- A Shiplico account. Every plan includes the API
 
 With Ruby on Rails, use [shiplico-rails](https://github.com/Shiplico/shiplico-rails), which also receives the webhooks.
 
